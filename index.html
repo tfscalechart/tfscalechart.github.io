@@ -302,7 +302,7 @@ dialog::backdrop{background:#0008}
 <script>
 {
 const GBASE=g=>{let b=(g||'').replace(/\s*\(.*?\)\s*$/,'').trim();if(b==='Cybertrons')b='Autobots';if(b==='Destrons')b='Decepticons';return b};
-const GSUB=new Set(['Giants','Powermasters','Pretenders','Micromasters','Headmasters','Aerialbots','Dinobots','Female Autobots','Protectobots','Technobots','Throttlebots','Battlechargers','Combaticons','Coneheads','Constructicons','Insecticons','Stunticons','Terrorcons','Triple Changers','Firecons']);
+const GSUB=new Set(['Toy-only','Giants','Powermasters','Pretenders','Micromasters','Headmasters','Aerialbots','Dinobots','Female Autobots','Protectobots','Technobots','Throttlebots','Battlechargers','Combaticons','Coneheads','Constructicons','Insecticons','Stunticons','Terrorcons','Triple Changers','Firecons']);
 const GRPS=c=>{const b=GBASE(c.group);if(b==='Headmaster partners'||b==='Headmaster Teens')return ['Headmaster Partners'];if(GSUB.has(b)&&c.faction!=='autobot'&&c.faction!=='decepticon')return ['Others'];if(GSUB.has(b)||(b==='Predacons'&&!/\(/.test(c.group||'')))return [c.faction==='decepticon'?'Decepticons':'Autobots'];return [b]};
 const srcLinks=c=>{const ls=(c._mv&&c.mlink)?[c.mlink]:(c.links||[]);return ls.length?'<span class="srcs">'+ls.slice(0,2).map(l=>`<span class="srcl" role="link" tabindex="0" data-url="${esc(l[1])}">Source: ${esc(l[0])} ↗</span>`).join('')+'</span>':''};
 const GTOP=['Autobots','Decepticons','Maximals','Predacons','Vehicons'];
