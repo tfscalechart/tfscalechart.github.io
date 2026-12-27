@@ -113,7 +113,7 @@ body::before{background:linear-gradient(160deg,#eef0f3,#d3d8de 45%,#e9ecef 70%,#
 <section class="stagewrap">
   <div class="stage" id="stage" aria-live="polite"><div class="grid" id="grid"></div><div class="floor" id="floor"></div><div id="figs"></div></div>
   <div class="spread" id="spreadRow"><label for="spread">Spread</label><input id="spread" type="range" min="0" max="100" value="35"><span>Shortest robots stand in front.</span></div>
-  <p class="note">Robot modes at cartoon scale, measured off the G1 character size charts. Two unnamed robots and the Season 4 characters are line art for now. Trypticon is shown in his dinosaur (robot) mode. Art tagged <b>Unofficial art · placeholder</b> is fan-made and will be swapped when an official model or colors turn up. Every character is tagged with its series and studio; Japanese series (Headmasters, Masterforce, Victory) are sized off the Japanese scale charts so Fortress and Ginrai stand about as tall as G1 Optimus; official numbers like Ginrai 10 m are kept in Published height references. Heights marked ≈ and tagged <b>Unconfirmed · best guess</b> have no scale reference yet; everything else is measured off a size chart. Names marked <b>?</b> are best guesses, so if you know better, use Suggest a correction.</p>
+  <p class="note">Robot modes at cartoon scale, measured off the G1 character size charts. Two unnamed robots and the Season 4 characters are line art for now. Trypticon is shown in his dinosaur (robot) mode. Art tagged <b>Unofficial art · placeholder</b> is fan-made and will be swapped when an official model or colors turn up. <b>Fan colours · official model</b> means a fan coloured an official model sheet. Every character is tagged with its series and studio; Japanese series (Headmasters, Masterforce, Victory) are sized off the Japanese scale charts so Fortress and Ginrai stand about as tall as G1 Optimus; official numbers like Ginrai 10 m are kept in Published height references. Heights marked ≈ and tagged <b>Unconfirmed · best guess</b> have no scale reference yet; everything else is measured off a size chart. Names marked <b>?</b> are best guesses, so if you know better, use Suggest a correction.</p>
 </section>
 
 <style>
@@ -201,6 +201,7 @@ body::before{background:linear-gradient(160deg,#eef0f3,#d3d8de 45%,#e9ecef 70%,#
 .advg label{display:grid;gap:3px;font-size:13px;color:var(--mut);min-width:0}
 .advg input,.advg select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:15px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
 .advg .w2{grid-column:1/-1}
+.uc.fc{background:#eaf4ea;color:#2f5f33}
 </style>
 <section class="roster">
   <div class="rhead"><h2 class="disp">Roster</h2></div>
@@ -327,7 +328,7 @@ const ADV={};const advOK=c=>{const has=(v,t)=>!v||String(t||'').toLowerCase().in
   if(ADV.faction&&c.faction!==ADV.faction)return false;
   if(ADV.min&&c.m<parseFloat(ADV.min))return false; if(ADV.max&&c.m>parseFloat(ADV.max))return false;
   if(ADV.conf==='off'&&c.est)return false; if(ADV.conf==='est'&&!c.est)return false;
-  if(ADV.art==='official'&&c.art)return false; if(ADV.art==='fan'&&!c.art)return false; if(ADV.art==='marvel'&&!c.mimg&&c.studio!=='Marvel Comics')return false;
+  if(ADV.art==='official'&&(c.art==='fan'||c.art==='fancol'))return false; if(ADV.art==='fan'&&c.art!=='fan'&&c.art!=='fancol')return false; if(ADV.art==='marvel'&&!c.mimg&&c.studio!=='Marvel Comics')return false;
   return true};
 const advCount=()=>Object.values(ADV).filter(Boolean).length;
 const advLabel=()=>{const n=advCount();$('#advbtn').textContent=n?`More filters (${n})`:'More filters'};
@@ -395,7 +396,7 @@ function drawCards(){
   const q=$('#q').value.trim().toLowerCase();
   let list=all().filter(c=>(ser==='All'||c.sk===ser)&&(grp==='All'||GRPS(c).includes(grp))&&(tm==='All'||(c.teams||[]).includes(tm))&&(!q||c.name.toLowerCase().includes(q)||(c.aka||[]).some(a=>a.toLowerCase().includes(q)))&&advOK(c));
   const oi=g=>{const i=ORDER.indexOf(g);return i<0?999:i},sm=$('#sort').value,nm=(a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'});list.sort(sm==='az'?nm:sm==='za'?(a,b)=>nm(b,a):sm==='tall'?(a,b)=>b.m-a.m:sm==='short'?(a,b)=>a.m-b.m:(a,b)=>oi(a.group)-oi(b.group));const pin=list.filter(c=>sel.includes(c.id)).sort((a,b)=>sel.indexOf(a.id)-sel.indexOf(b.id));list=pin.concat(list.filter(c=>!sel.includes(c.id)));
-  $('#cards').innerHTML=list.length?list.map(c=>`<button class="card" style="--c:${FAC[c.faction]}" aria-pressed="${sel.includes(c.id)}" data-id="${c.id}"><span class="ck">✓</span>${c.guess?'<span class="q" title="Best-guess name">?</span>':''}<span class="th"><img src="${IMG(c)}" alt="" loading="lazy"></span><span class="nm">${esc(c.name)}</span>${c.sub?`<span class="sb">${esc(c.sub)}</span>`:''}<span class="ht">${c.scaled?'↕ ':''}${c.est?'≈ ':''}${fmt(c.m)}</span>${c.est?'<span class="uc">Unconfirmed · best guess</span>':''}${c.art==='fan'?'<span class="uc fa">Unofficial art · placeholder</span>':''}${c.artby&&!(c._mv&&c.mimg)?`<span class="uc by">Colour model: ${esc(c.artby)}</span>`:''}${c.art==='chart'?'<span class="uc fa">Scale-chart art · placeholder</span>':''}${c.art==='comic'?'<span class="uc fa">Marvel comics art · placeholder</span>':''}${c._mv?'<span class="uc">'+(c.mimg?'Marvel art':'Marvel height')+'</span>':''}${REFBY[c.id]?`<span class="rf">Ref ${esc(REFBY[c.id][0].val)}${REFBY[c.id].length>1?' +'+(REFBY[c.id].length-1):''}</span>`:''}${srcLinks(c)}<span class="tg">${esc(c.sk)}</span></button>`).join(''):'<p class="note">No robots match that search.</p>';
+  $('#cards').innerHTML=list.length?list.map(c=>`<button class="card" style="--c:${FAC[c.faction]}" aria-pressed="${sel.includes(c.id)}" data-id="${c.id}"><span class="ck">✓</span>${c.guess?'<span class="q" title="Best-guess name">?</span>':''}<span class="th"><img src="${IMG(c)}" alt="" loading="lazy"></span><span class="nm">${esc(c.name)}</span>${c.sub?`<span class="sb">${esc(c.sub)}</span>`:''}<span class="ht">${c.scaled?'↕ ':''}${c.est?'≈ ':''}${fmt(c.m)}</span>${c.est?'<span class="uc">Unconfirmed · best guess</span>':''}${c.art==='fan'?'<span class="uc fa">Unofficial art · placeholder</span>':''}${c.art==='fancol'?'<span class="uc fc">Fan colours · official model</span>':''}${c.artby&&!(c._mv&&c.mimg)?`<span class="uc by">Colour model: ${esc(c.artby)}</span>`:''}${c.art==='chart'?'<span class="uc fa">Scale-chart art · placeholder</span>':''}${c.art==='comic'?'<span class="uc fa">Marvel comics art · placeholder</span>':''}${c._mv?'<span class="uc">'+(c.mimg?'Marvel art':'Marvel height')+'</span>':''}${REFBY[c.id]?`<span class="rf">Ref ${esc(REFBY[c.id][0].val)}${REFBY[c.id].length>1?' +'+(REFBY[c.id].length-1):''}</span>`:''}${srcLinks(c)}<span class="tg">${esc(c.sk)}</span></button>`).join(''):'<p class="note">No robots match that search.</p>';
 }
 let SCU={base:'',sec:''};
 function drawScale(){
