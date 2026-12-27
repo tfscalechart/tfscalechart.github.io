@@ -306,6 +306,7 @@ const GBASE=g=>{let b=(g||'').replace(/\s*\(.*?\)\s*$/,'').trim();if(b==='Cybert
 const GSUB=new Set(['Toy-only','Giants','Powermasters','Pretenders','Micromasters','Headmasters','Aerialbots','Dinobots','Female Autobots','Protectobots','Technobots','Throttlebots','Battlechargers','Combaticons','Coneheads','Constructicons','Insecticons','Stunticons','Terrorcons','Triple Changers','Firecons']);
 const GRPS=c=>{const b=GBASE(c.group);if(b==='Headmaster partners'||b==='Headmaster Teens')return ['Headmaster Partners'];if(GSUB.has(b)&&c.faction!=='autobot'&&c.faction!=='decepticon')return ['Others'];if(GSUB.has(b)||(b==='Predacons'&&!/\(/.test(c.group||'')))return [c.faction==='decepticon'?'Decepticons':'Autobots'];return [b]};
 const srcLinks=c=>{const ls=(c._mv&&c.mlink)?[c.mlink]:(c.links||[]);return ls.length?'<span class="srcs">'+ls.slice(0,2).map(l=>`<span class="srcl" role="link" tabindex="0" data-url="${esc(l[1])}">Source: ${esc(l[0])} ↗</span>`).join('')+'</span>':''};
+const NRM=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const GTOP=['Autobots','Decepticons','Maximals','Predacons','Vehicons'];
 const GLIST=L=>{const set=new Set(L.flatMap(GRPS));return [...GTOP.filter(g=>set.has(g)),...[...set].filter(g=>!GTOP.includes(g)).sort((a,b)=>a.localeCompare(b))]};
 const $=s=>document.querySelector(s);
@@ -394,7 +395,7 @@ function drawPills(){
 }
 function drawCards(){
   const q=$('#q').value.trim().toLowerCase();
-  let list=all().filter(c=>(ser==='All'||c.sk===ser)&&(grp==='All'||GRPS(c).includes(grp))&&(tm==='All'||(c.teams||[]).includes(tm))&&(!q||c.name.toLowerCase().includes(q)||(c.aka||[]).some(a=>a.toLowerCase().includes(q)))&&advOK(c));
+  let list=all().filter(c=>(ser==='All'||c.sk===ser)&&(grp==='All'||GRPS(c).includes(grp))&&(tm==='All'||(c.teams||[]).includes(tm))&&(!q||NRM(c.name).includes(NRM(q))||(c.aka||[]).some(a=>NRM(a).includes(NRM(q))))&&advOK(c));
   const oi=g=>{const i=ORDER.indexOf(g);return i<0?999:i},sm=$('#sort').value,nm=(a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'});list.sort(sm==='az'?nm:sm==='za'?(a,b)=>nm(b,a):sm==='tall'?(a,b)=>b.m-a.m:sm==='short'?(a,b)=>a.m-b.m:(a,b)=>oi(a.group)-oi(b.group));const pin=list.filter(c=>sel.includes(c.id)).sort((a,b)=>sel.indexOf(a.id)-sel.indexOf(b.id));list=pin.concat(list.filter(c=>!sel.includes(c.id)));
   $('#cards').innerHTML=list.length?list.map(c=>`<button class="card" style="--c:${FAC[c.faction]}" aria-pressed="${sel.includes(c.id)}" data-id="${c.id}"><span class="ck">✓</span>${c.guess?'<span class="q" title="Best-guess name">?</span>':''}<span class="th"><img src="${IMG(c)}" alt="" loading="lazy"></span><span class="nm">${esc(c.name)}</span>${c.sub?`<span class="sb">${esc(c.sub)}</span>`:''}<span class="ht">${c.scaled?'↕ ':''}${c.est?'≈ ':''}${fmt(c.m)}</span>${c.est?'<span class="uc">Unconfirmed · best guess</span>':''}${c.art==='fan'?'<span class="uc fa">Unofficial art · placeholder</span>':''}${c.art==='fancol'?'<span class="uc fc">Fan colours · official model</span>':''}${c.artby&&!(c._mv&&c.mimg)?`<span class="uc by">Colour model: ${esc(c.artby)}</span>`:''}${c.art==='chart'?'<span class="uc fa">Scale-chart art · placeholder</span>':''}${c.art==='comic'?'<span class="uc fa">Marvel comics art · placeholder</span>':''}${c._mv?'<span class="uc">'+(c.mimg?'Marvel art':'Marvel height')+'</span>':''}${REFBY[c.id]?`<span class="rf">Ref ${esc(REFBY[c.id][0].val)}${REFBY[c.id].length>1?' +'+(REFBY[c.id].length-1):''}</span>`:''}${srcLinks(c)}<span class="tg">${esc(c.sk)}</span></button>`).join(''):'<p class="note">No robots match that search.</p>';
 }
@@ -552,7 +553,7 @@ function fixList(){$('#serList2').innerHTML=[...new Set(all().map(c=>c.sk))].map
 function xDraw(){const op=(v,l,cur)=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(l)}</option>`;const A=all();
  const sers=[...new Set(A.map(c=>c.sk))];const L1=A.filter(c=>xSer==='All'||c.sk===xSer);const gs=GLIST(L1);if(!gs.includes(xGrp))xGrp='All';
  $('#xSer').innerHTML=['All',...sers].map(g=>op(g,g==='All'?'All series':g,xSer)).join('');$('#xGrp').innerHTML=['All',...gs].map(g=>op(g,g==='All'?'All groups':g,xGrp)).join('');
- const q=$('#xQ').value.trim().toLowerCase();const L=L1.filter(c=>(xGrp==='All'||GRPS(c).includes(xGrp))&&(!q||c.name.toLowerCase().includes(q)||(c.aka||[]).some(a=>a.toLowerCase().includes(q))));const N=120;
+ const q=$('#xQ').value.trim().toLowerCase();const L=L1.filter(c=>(xGrp==='All'||GRPS(c).includes(xGrp))&&(!q||NRM(c.name).includes(NRM(q))||(c.aka||[]).some(a=>NRM(a).includes(NRM(q)))));const N=120;
  $('#xGrid').innerHTML=L.slice(0,N).map(c=>`<button type="button" data-x="${c.id}" style="--c:${FAC[c.faction]}"><img src="${IMG(c)}" alt="" loading="lazy"><span>${esc(c.name)}</span><small>${esc(c.sk||'')}</small></button>`).join('')||'<p class="note">No characters match.</p>';
  $('#xMore').textContent=L.length>N?`Showing ${N} of ${L.length}. Use the filters or search to narrow it down.`:''}
 $('#xSer').onchange=e=>{xSer=e.target.value;xDraw()};$('#xGrp').onchange=e=>{xGrp=e.target.value;xDraw()};$('#xQ').oninput=xDraw;
