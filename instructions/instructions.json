@@ -1,0 +1,35 @@
+[
+ {
+  "id": "energon_skyshadow",
+  "name": "Sky Shadow",
+  "series": "Energon",
+  "toy": "Superion Maximus A2 \u00b7 #80264",
+  "pages": [
+   "instructions/energon_skyshadow_1.jpg",
+   "instructions/energon_skyshadow_2.png"
+  ],
+  "note": "Page 2 covers the Superion Maximus combined form"
+ },
+ {
+  "id": "energon_barricade",
+  "name": "Barricade",
+  "series": "Energon",
+  "toy": "Bruticus Maximus D5 \u00b7 #80066",
+  "pages": [
+   "instructions/energon_barricade_1.jpg",
+   "instructions/energon_barricade_2.png"
+  ],
+  "note": "Page 1 is low resolution; replace if a larger scan turns up. Page 2 covers Bruticus Maximus"
+ },
+ {
+  "id": "energon_terradive",
+  "name": "Terradive",
+  "series": "Energon",
+  "toy": "Superion Maximus A3 \u00b7 #80268",
+  "pages": [
+   "instructions/energon_terradive_1.jpg",
+   "instructions/energon_terradive_2.jpg"
+  ],
+  "note": "Page 2 covers the Superion Maximus combined form"
+ }
+]
