@@ -31,5 +31,27 @@
    "instructions/energon_terradive_2.jpg"
   ],
   "note": "Page 2 covers the Superion Maximus combined form"
+ },
+ {
+  "id": "energon_stormcloud",
+  "name": "Stormcloud",
+  "series": "Energon",
+  "toy": "Bruticus Maximus D1 \u00b7 #80269",
+  "pages": [
+   "instructions/energon_stormcloud_1.jpg",
+   "instructions/energon_stormcloud_2.png"
+  ],
+  "note": "Page 1 has handwriting ('Orange & Brown'); replace if a clean copy turns up. Page 2 covers Bruticus Maximus"
+ },
+ {
+  "id": "energon_stormjet",
+  "name": "Storm Jet",
+  "series": "Energon",
+  "toy": "Superion Maximus A5 \u00b7 #80964",
+  "pages": [
+   "instructions/energon_stormjet_1.png",
+   "instructions/energon_stormjet_2.png"
+  ],
+  "note": "Page 2 covers the Superion Maximus combined form"
  }
 ]
